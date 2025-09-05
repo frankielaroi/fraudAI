@@ -1,0 +1,6 @@
+transaction_id,amount,country,sender_id,receiver_id,channel,merchant_id,transaction_type,purpose,date
+1,5000,Ghana,1001,2001,MOBILE,3001,TRANSFER,Personal,2025-09-01
+2,25000,Ghana,1002,2002,ATM,3002,WITHDRAWAL,Business,2025-09-02
+3,15000,CountryA,1003,2003,POS,3003,PAYMENT,Shopping,2025-09-03
+4,22000,Ghana,1004,2004,MOBILE,3004,TRANSFER,Salary,2025-09-04
+5,8000,CountryB,1005,2005,ATM,3005,DEPOSIT,Gift,2025-09-05

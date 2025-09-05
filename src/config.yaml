@@ -1,0 +1,176 @@
+# Configuration for Ghana Fraud & Money Laundering Detection System
+# Aligned with BoG Guidelines and AML Act 2020 (Act 1044)
+
+# Regulatory thresholds based on Ghana regulations
+thresholds:
+  # Large transaction reporting (STR/CTR) - GHS 20,000 as per BoG guidelines
+  large_transaction: 20000
+  # Mobile money daily limits
+  mobile_money_daily_limit: 5000
+  # ATM withdrawal limits
+  atm_daily_limit: 2000
+  # Velocity thresholds
+  hourly_transaction_count: 10
+  daily_transaction_count: 50
+  # Amount-based velocity (GHS)
+  hourly_amount_limit: 10000
+  daily_amount_limit: 50000
+
+# High-risk countries and jurisdictions (FATF grey/black list + regional risks)
+high_risk_countries:
+  - Iran
+  - North Korea
+  - Myanmar
+  - Syria
+  - Afghanistan
+  - Russia
+  - Belarus
+  - Mali
+  - Burkina Faso
+  - South Sudan
+
+# Ghana-specific risk indicators
+ghana_risk_indicators:
+  high_risk_regions:
+    - Northern Region
+    - Upper East Region
+    - Upper West Region
+    - North East Region
+    - Savannah Region
+  border_towns:
+    - Aflao
+    - Elubo
+    - Paga
+    - Hamile
+    - Bawku
+  mining_areas:
+    - Obuasi
+    - Tarkwa
+    - Konongo
+    - Bibiani
+
+# Mobile Money specific configurations
+mobile_money:
+  operators:
+    - MTN
+    - Vodafone
+    - AirtelTigo
+  agent_risk_threshold: 100  # Number of transactions per day
+  sim_swap_detection_window: 24  # Hours
+  
+# Machine Learning configurations
+ml:
+  anomaly:
+    contamination: 0.05  # Higher for Ghana context
+    features:
+      - amount
+      - hour_of_day
+      - day_of_week
+      - transaction_count_1h
+      - transaction_count_24h
+      - amount_sum_1h
+      - amount_sum_24h
+  clustering:
+    n_clusters: 8  # More clusters for diverse Ghana patterns
+    features:
+      - amount_normalized
+      - frequency_score
+      - velocity_score
+      - risk_score
+  
+  # Neural network for complex patterns
+  neural_network:
+    hidden_layers: [128, 64, 32]
+    dropout_rate: 0.3
+    learning_rate: 0.001
+    epochs: 100
+    
+  # Graph analysis for networks
+  graph_analysis:
+    min_network_size: 3
+    max_hops: 3
+    centrality_threshold: 0.7
+
+# Behavioral analytics
+behavioral:
+  peer_group_window: 90  # Days for peer comparison
+  baseline_period: 180   # Days for establishing baseline
+  anomaly_z_score: 3.0   # Standard deviations for anomaly
+  
+# Regulatory reporting
+reporting:
+  str_threshold: 20000   # Suspicious Transaction Reports
+  ctr_threshold: 20000   # Currency Transaction Reports  
+  retention_years: 5     # Data retention as per regulations
+  
+# KYC/CDD requirements
+kyc:
+  required_fields:
+    - ghana_card_id
+    - full_name
+    - date_of_birth
+    - residential_address
+    - occupation
+    - nationality
+    - beneficial_owner_info
+  pep_categories:
+    - senior_government_official
+    - parliament_member
+    - supreme_court_judge
+    - regional_minister
+    - mmdce  # Metropolitan, Municipal, District Chief Executive
+    - traditional_ruler
+  
+# Sanctions and watchlists
+sanctions:
+  lists:
+    - un_sanctions
+    - us_ofac
+    - eu_sanctions
+    - uk_hmt
+    - ghana_domestic
+  update_frequency: 24  # Hours
+
+# Fraud typologies specific to Ghana
+fraud_typologies:
+  mobile_money:
+    - sim_swap
+    - agent_fraud
+    - deposit_reversal
+    - fake_merchant
+    - social_engineering
+  traditional_banking:
+    - atm_skimming
+    - card_cloning
+    - phishing
+    - account_takeover
+    - check_fraud
+  cybercrime:
+    - romance_scam
+    - advance_fee_fraud
+    - email_compromise
+    - ponzi_scheme
+    - fake_investment
+  money_laundering:
+    - structuring
+    - layering
+    - trade_based
+    - shell_companies
+    - cash_intensive_business
+    - round_tripping
+
+# Data sources and integration
+data_sources:
+  transaction_channels:
+    - mobile_money
+    - atm
+    - pos
+    - online_banking
+    - branch_teller
+    - agent_banking
+  external_data:
+    - ghana_card_verification
+    - telecom_data
+    - credit_bureau
+    - adverse_media
+    - sanctions_lists
